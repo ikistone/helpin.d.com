@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helpin - Bantuan Kendaraan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: #f1f5f9;
+    }
+
+    /* ============ AUTH PAGES (Login, Register, Forgot) ============ */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1e293b 100%);
+      padding: 1rem;
+    }
+
+    .auth-container {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .auth-logo h1 span {
+      color: #f59e0b;
+    }
+
+    .auth-logo p {
+      color: #64748b;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      outline: none;
+      background: #f8fafc;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #f59e0b;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+    }
+
+    .form-group input.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 3rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #94a3b8;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-password:hover {
+      color: #f59e0b;
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 0.8rem;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .auth-footer a {
+      color: #f59e0b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .forgot-link {
+      text-align: right;
+      margin-bottom: 1.25rem;
+    }
+
+    .forgot-link a {
+      color: #f59e0b;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .forgot-link a:hover {
+      text-decoration: underline;
+    }
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #f59e0b;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-info {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ============ DASHBOARD ============ */
+    .dashboard-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      padding: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .logogambar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .logogambar:hover {
+      transform: scale(1.5);
+      transition: all 0.3s ease;
+    }
+
+    .logo span {
+      color: #f59e0b;
+    }
+
+    .user-info {
+      padding: 1rem 1.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .user-info .user-name {
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .user-info .user-email {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    .menu {
+      list-style: none;
+      flex: 1;
+    }
+
+    .menu-item {
+      margin: 0.25rem 0;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .menu-link:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border-left-color: #f59e0b;
+    }
+
+    .menu-link.active {
+      background: rgba(245, 158, 11, 0.1);
+      color: #f59e0b;
+      border-left-color: #f59e0b;
+    }
+
+    .menu-link svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .logout {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logout .menu-link:hover {
+      color: #ef4444;
+      border-left-color: #ef4444;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      margin-left: 250px;
+      background: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .main-header h1 {
+      color: #1e293b;
+      font-size: 1.75rem;
+    }
+
+    .main-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-logout-header {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout-header:hover {
+      background: #dc2626;
+      transform: translateY(-1px);
+    }
+
+    /* Dashboard Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card .stat-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .stat-card .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .stat-card .stat-label {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    .card-orange { background: #fef3c7; color: #d97706; }
+    .card-green { background: #dcfce7; color: #16a34a; }
+    .card-blue { background: #dbeafe; color: #2563eb; }
+    .card-red { background: #fee2e2; color: #dc2626; }
+
+    .content-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .content-card h2 {
+      color: #1e293b;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .content-card p {
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    /* Masalah Kendaraan */
+    .vehicle-issue-list {
+      list-style: none;
+    }
+
+    .vehicle-issue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .vehicle-issue-item:hover {
+      border-color: #f59e0b;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+    }
+
+    .issue-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .issue-content {
+      flex: 1;
+    }
+
+    .issue-content h4 {
+      color: #1e293b;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .issue-content p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .issue-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .status-progress {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .status-done {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    /* Kode Booking */
+    .booking-list {
+      list-style: none;
+    }
+
+    .booking-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .booking-item:hover {
+      border-color: #f59e0b;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+    }
+
+    .booking-code {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .booking-info {
+      flex: 1;
+    }
+
+    .booking-info h4 {
+      color: #1e293b;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .booking-info p {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    .booking-date {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .btn-copy {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-copy:hover {
+      background: #f59e0b;
+      color: #fff;
+      border-color: #f59e0b;
+    }
+
+    .btn-copy.copied {
+      background: #22c55e;
+      color: #fff;
+      border-color: #22c55e;
+    }
+
+    /* Form Report */
+    .report-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 200;
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 90;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .booking-code {
+        width: 100%;
+      }
+    }
+
+    /* Page transitions */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .auth-page.active {
+      display: flex;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+
+    .btn.loading .spinner {
+      display: block;
+    }
+
+    .btn.loading .btn-text {
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Password strength indicator */
+    .password-strength {
+      display: flex;
+      gap: 4px;
+      margin-top: 0.5rem;
+    }
+
+    .strength-bar {
+      flex: 1;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .strength-bar.weak { background: #ef4444; }
+    .strength-bar.medium { background: #f59e0b; }
+    .strength-bar.strong { background: #22c55e; }
+
+    .strength-text {
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      color: #64748b;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #94a3b8;
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="page-login" class="page auth-page auth-wrapper active">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <h1>Help<span>in</span></h1>
+        <p>Masuk ke akun Helpin Anda</p>
+      </div>
+
+      <div id="login-alert" class="alert"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="Masukkan username" required autocomplete="username">
+          <div class="error-message" id="login-username-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" placeholder="Masukkan password" required autocomplete="current-password">
+            <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="error-message" id="login-password-error"></div>
+        </div>
+
+        <div class="forgot-link">
+          <a href="#" onclick="showPage('page-forgot')">Lupa password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="login-btn">
+          <span class="btn-text">Masuk</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Belum punya akun? <a href="#" onclick="showPage('page-register')">Daftar sekarang</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REGISTER PAGE ==================== -->
+  <div id="page-register" class="page auth-page auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <h1>Help<span>in</span></h1>
+        <p>Buat akun baru</p>
+      </div>
+
+      <div id="register-alert" class="alert"></div>
+
+      <form id="register-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="Pilih username" required minlength="3">
+          <div class="error-message" id="reg-username-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="contoh@email.com" required>
+          <div class="error-message" id="reg-email-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required minlength="6" oninput="checkPasswordStrength(this.value)">
+            <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="password-strength">
+            <div class="strength-bar" id="str-1"></div>
+            <div class="strength-bar" id="str-2"></div>
+            <div class="strength-bar" id="str-3"></div>
+            <div class="strength-bar" id="str-4"></div>
+          </div>
+          <div class="strength-text" id="strength-text"></div>
+          <div class="error-message" id="reg-password-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm">Konfirmasi Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-confirm" placeholder="Ulangi password" required>
+            <button type="button" class="toggle-password" onclick="togglePassword('reg-confirm', this)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="error-message" id="reg-confirm-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="register-btn">
+          <span class="btn-text">Daftar</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Sudah punya akun? <a href="#" onclick="showPage('page-login')">Masuk di sini</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FORGOT PASSWORD PAGE ==================== -->
+  <div id="page-forgot" class="page auth-page auth-wrapper">
+    <div class="auth-container">
+      <a href="#" class="back-link" onclick="showPage('page-login')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Kembali ke Login
+      </a>
+
+      <div class="auth-logo">
+        <h1>Help<span>in</span></h1>
+        <p>Reset password Anda</p>
+      </div>
+
+      <div id="forgot-alert" class="alert"></div>
+
+      <form id="forgot-form" onsubmit="handleForgot(event)">
+        <div class="form-group">
+          <label for="forgot-email">Email</label>
+          <input type="email" id="forgot-email" placeholder="Masukkan email terdaftar" required>
+          <div class="error-message" id="forgot-email-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="forgot-btn">
+          <span class="btn-text">Kirim Link Reset</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Ingat password? <a href="#" onclick="showPage('page-login')">Masuk</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <div id="page-dashboard" class="page">
+    <button class="menu-toggle" onclick="toggleSidebar()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="dashboard-wrapper">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo"> <img class="logogambar" src="WhatsApp Image 2026-06-12 at 01.14.40.jpeg" alt="logo"> Help<span>in</span></div>
+        
+        <div class="user-info">
+          <div class="user-name" id="sidebar-username">User</div>
+          <div class="user-email" id="sidebar-email">user@email.com</div>
+        </div>
+
+        <ul class="menu">
+          <li class="menu-item">
+            <a class="menu-link active" onclick="showDashboardPage('kendaraan', this)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l-4-4m0 0l4-4m-4 4h12a4 4 0 014 4v0a4 4 0 01-4 4H4"/>
+              </svg>
+              <span>Masalah Kendaraan</span>
+            </a>
+          </li>
+          
+          <li class="menu-item">
+            <a class="menu-link" onclick="showDashboardPage('booking', this)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+              <span>Kode Booking</span>
+            </a>
+          </li>
+        </ul>
+        
+        <div class="logout">
+          <ul class="menu">
+            <li class="menu-item">
+              <a class="menu-link" onclick="handleLogout()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                <span>Log Out</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+      
+      <main class="main-content">
+        <!-- Masalah Kendaraan Section -->
+        <div id="section-kendaraan" class="dashboard-section">
+          <div class="main-header">
+            <h1>🚗 Masalah Kendaraan</h1>
+            <div class="header-actions">
+              <button class="btn-logout-header" onclick="handleLogout()">Logout</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon card-orange">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div class="stat-value" id="stat-pending">2</div>
+              <div class="stat-label">Menunggu</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon card-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <div class="stat-value" id="stat-progress">1</div>
+              <div class="stat-label">Sedang Ditangani</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon card-green">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div class="stat-value" id="stat-done">5</div>
+              <div class="stat-label">Selesai</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon card-red">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+              </div>
+              <div class="stat-value" id="stat-total">8</div>
+              <div class="stat-label">Total Laporan</div>
+            </div>
+          </div>
+
+          <!-- Form Laporkan Masalah -->
+          <div class="content-card">
+            <h2>📝 Laporkan Masalah Baru</h2>
+            <form class="report-form" onsubmit="handleReport(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="report-vehicle">Jenis Kendaraan</label>
+                  <select id="report-vehicle" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="Motor">Motor</option>
+                    <option value="Mobil">Mobil</option>
+                    <option value="Truk">Truk</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="report-type">Jenis Masalah</label>
+                  <select id="report-type" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="Mesin">Mesin</option>
+                    <option value="Rem">Rem</option>
+                    <option value="Ban">Ban</option>
+                    <option value="Kelistrikan">Kelistrikan</option>
+                    <option value="Body">Body</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="report-desc">Deskripsi Masalah</label>
+                <textarea id="report-desc" placeholder="Jelaskan masalah kendaraan Anda secara detail..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width: auto; justify-self: start;">
+                Kirim Laporan
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Masalah -->
+          <div class="content-card">
+            <h2>📋 Daftar Masalah Kendaraan</h2>
+            <ul class="vehicle-issue-list" id="issue-list">
+              <!-- Diisi oleh JavaScript -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Kode Booking Section -->
+        <div id="section-booking" class="dashboard-section" style="display:none;">
+          <div class="main-header">
+            <h1>🎫 Kode Booking</h1>
+            <div class="header-actions">
+              <button class="btn-logout-header" onclick="handleLogout()">Logout</button>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h2>📌 Booking Aktif Anda</h2>
+            <p style="margin-bottom: 1.5rem;">Gunakan kode booking ini saat datang ke bengkel untuk verifikasi layanan.</p>
+            <ul class="booking-list" id="booking-list">
+              <!-- Diisi oleh JavaScript -->
+            </ul>
+          </div>
+
+          <div class="content-card">
+            <h2>ℹ️ Cara Menggunakan Kode Booking</h2>
+            <ol style="color: #64748b; line-height: 2; padding-left: 1.25rem;">
+              <li>Simpan kode booking yang diberikan</li>
+              <li>Datang ke bengkel Helpin terdekat</li>
+              <li>Tunjukkan kode booking kepada petugas</li>
+              <li>Tunggu konfirmasi dan layanan dimulai</li>
+              <li>Selesai! Kendaraan Anda akan ditangani</li>
+            </ol>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ============ DATABASE (localStorage) ============
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('helpin_users') || '[]');
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('helpin_users', JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('helpin_current_user') || 'null');
+    }
+
+    function setCurrentUser(user) {
+      localStorage.setItem('helpin_current_user', JSON.stringify(user));
+    }
+
+    function clearCurrentUser() {
+      localStorage.removeItem('helpin_current_user');
+    }
+
+    function getIssues() {
+      return JSON.parse(localStorage.getItem('helpin_issues') || '[]');
+    }
+
+    function saveIssues(issues) {
+      localStorage.setItem('helpin_issues', JSON.stringify(issues));
+    }
+
+    function getBookings() {
+      return JSON.parse(localStorage.getItem('helpin_bookings') || '[]');
+    }
+
+    function saveBookings(bookings) {
+      localStorage.setItem('helpin_bookings', JSON.stringify(bookings));
+    }
+
+    // ============ SAMPLE DATA ============
+    function initSampleData() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      // Sample issues if empty
+      let issues = getIssues();
+      if (issues.length === 0) {
+        issues = [
+          {
+            id: 1,
+            userId: user.id,
+            vehicle: 'Motor',
+            type: 'Mesin',
+            desc: 'Mesin motor sering mati mendadak saat berjalan lambat',
+            status: 'pending',
+            date: new Date(Date.now() - 86400000).toISOString()
+          },
+          {
+            id: 2,
+            userId: user.id,
+            vehicle: 'Mobil',
+            type: 'Rem',
+            desc: 'Rem depan berbunyi decit saat digunakan',
+            status: 'progress',
+            date: new Date(Date.now() - 172800000).toISOString()
+          },
+          {
+            id: 3,
+            userId: user.id,
+            vehicle: 'Motor',
+            type: 'Ban',
+            desc: 'Ban belakang sudah gundul perlu diganti',
+            status: 'done',
+            date: new Date(Date.now() - 604800000).toISOString()
+          }
+        ];
+        saveIssues(issues);
+      }
+
+      // Sample bookings if empty
+      let bookings = getBookings();
+      if (bookings.length === 0) {
+        bookings = [
+          {
+            id: 1,
+            userId: user.id,
+            code: 'HLP-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+            vehicle: 'Motor Honda Vario',
+            service: 'Ganti Oli + Servis Ringan',
+            date: new Date(Date.now() + 86400000).toISOString(),
+            status: 'active'
+          },
+          {
+            id: 2,
+            userId: user.id,
+            code: 'HLP-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+            vehicle: 'Mobil Toyota Avanza',
+            service: 'Ganti Kampas Rem',
+            date: new Date(Date.now() + 259200000).toISOString(),
+            status: 'active'
+          }
+        ];
+        saveBookings(bookings);
+      }
+    }
+
+    // ============ PAGE NAVIGATION ============
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      
+      document.querySelectorAll('.alert').forEach(a => {
+        a.classList.remove('show');
+        a.className = 'alert';
+      });
+      
+      document.querySelectorAll('.error-message').forEach(e => {
+        e.classList.remove('show');
+        e.textContent = '';
+      });
+      
+      document.querySelectorAll('input').forEach(i => {
+        i.classList.remove('error', 'success');
+      });
+    }
+
+    function showDashboardPage(section, el) {
+      document.querySelectorAll('.dashboard-section').forEach(s => s.style.display = 'none');
+      document.getElementById('section-' + section).style.display = 'block';
+      
+      document.querySelectorAll('.sidebar .menu-link').forEach(l => l.classList.remove('active'));
+      if (el) el.classList.add('active');
+      
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    // ============ TOGGLE PASSWORD VISIBILITY ============
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"/>
+        </svg>`;
+      } else {
+        input.type = 'password';
+        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+        </svg>`;
+      }
+    }
+
+    // ============ PASSWORD STRENGTH ============
+    function checkPasswordStrength(password) {
+      const bars = [
+        document.getElementById('str-1'),
+        document.getElementById('str-2'),
+        document.getElementById('str-3'),
+        document.getElementById('str-4')
+      ];
+      const text = document.getElementById('strength-text');
+      
+      bars.forEach(b => b.className = 'strength-bar');
+      text.textContent = '';
+      
+      if (password.length === 0) return;
+      
+      let strength = 0;
+      if (password.length >= 6) strength++;
+      if (password.length >= 8) strength++;
+      if (/[A-Z]/.test(password) && /[a-z]/.test(password)) strength++;
+      if (/[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) strength++;
+      
+      const levels = ['', 'Lemah', 'Cukup', 'Baik', 'Kuat'];
+      const classes = ['', 'weak', 'weak', 'medium', 'strong'];
+      
+      for (let i = 0; i < strength; i++) {
+        bars[i].classList.add(classes[strength]);
+      }
+      
+      text.textContent = levels[strength];
+      text.style.color = strength <= 1 ? '#ef4444' : strength <= 2 ? '#f59e0b' : '#22c55e';
+    }
+
+    // ============ SHOW ALERT ============
+    function showAlert(alertId, type, message) {
+      const alert = document.getElementById(alertId);
+      alert.className = `alert alert-${type} show`;
+      
+      const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      alert.innerHTML = `<span>${icons[type]}</span> <span>${message}</span>`;
+    }
+
+    function showFieldError(fieldId, errorId, message) {
+      document.getElementById(fieldId).classList.add('error');
+      const errorEl = document.getElementById(errorId);
+      errorEl.textContent = message;
+      errorEl.classList.add('show');
+    }
+
+    function clearFieldError(fieldId, errorId) {
+      document.getElementById(fieldId).classList.remove('error');
+      const errorEl = document.getElementById(errorId);
+      errorEl.textContent = '';
+      errorEl.classList.remove('show');
+    }
+
+    function setLoading(btnId, loading) {
+      const btn = document.getElementById(btnId);
+      if (loading) {
+        btn.classList.add('loading');
+        btn.disabled = true;
+      } else {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    }
+
+    // ============ HANDLE REGISTER ============
+    function handleRegister(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      
+      let valid = true;
+      
+      ['reg-username', 'reg-email', 'reg-password', 'reg-confirm'].forEach(id => {
+        clearFieldError(id, id + '-error');
+      });
+      
+      if (username.length < 3) {
+        showFieldError('reg-username', 'reg-username-error', 'Username minimal 3 karakter');
+        valid = false;
+      } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        showFieldError('reg-username', 'reg-username-error', 'Username hanya boleh huruf, angka, dan underscore');
+        valid = false;
+      }
+      
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFieldError('reg-email', 'reg-email-error', 'Format email tidak valid');
+        valid = false;
+      }
+      
+      if (password.length < 6) {
+        showFieldError('reg-password', 'reg-password-error', 'Password minimal 6 karakter');
+        valid = false;
+      }
+      
+      if (password !== confirm) {
+        showFieldError('reg-confirm', 'reg-confirm-error', 'Password tidak cocok');
+        valid = false;
+      }
+      
+      if (!valid) return;
+      
+      const users = getUsers();
+      if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showFieldError('reg-username', 'reg-username-error', 'Username sudah digunakan');
+        return;
+      }
+      
+      if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+        showFieldError('reg-email', 'reg-email-error', 'Email sudah terdaftar');
+        return;
+      }
+      
+      setLoading('register-btn', true);
+      
+      setTimeout(() => {
+        const newUser = {
+          id: Date.now(),
+          username,
+          email,
+          password,
+          createdAt: new Date().toISOString()
+        };
+        
+        users.push(newUser);
+        saveUsers(users);
+        
+        setLoading('register-btn', false);
+        
+        showAlert('register-alert', 'success', 'Pendaftaran berhasil! Silakan login.');
+        
+        document.getElementById('register-form').reset();
+        document.querySelectorAll('.strength-bar').forEach(b => b.className = 'strength-bar');
+        document.getElementById('strength-text').textContent = '';
+        
+        setTimeout(() => {
+          showPage('page-login');
+          showAlert('login-alert', 'info', 'Akun berhasil dibuat. Silakan login.');
+        }, 1500);
+        
+      }, 1000);
+    }
+
+    // ============ HANDLE LOGIN ============
+    function handleLogin(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      
+      let valid = true;
+      
+      clearFieldError('login-username', 'login-username-error');
+      clearFieldError('login-password', 'login-password-error');
+      
+      if (!username) {
+        showFieldError('login-username', 'login-username-error', 'Username wajib diisi');
+        valid = false;
+      }
+      
+      if (!password) {
+        showFieldError('login-password', 'login-password-error', 'Password wajib diisi');
+        valid = false;
+      }
+      
+      if (!valid) return;
+      
+      setLoading('login-btn', true);
+      
+      setTimeout(() => {
+        const users = getUsers();
+        const user = users.find(u => 
+          (u.username.toLowerCase() === username.toLowerCase() || u.email.toLowerCase() === username.toLowerCase()) 
+          && u.password === password
+        );
+        
+        setLoading('login-btn', false);
+        
+        if (user) {
+          setCurrentUser(user);
+          updateDashboard(user);
+          
+          showAlert('login-alert', 'success', 'Login berhasil! Mengalihkan...');
+          
+          setTimeout(() => {
+            showPage('page-dashboard');
+            renderIssues();
+            renderBookings();
+          }, 800);
+        } else {
+          showAlert('login-alert', 'error', 'Username atau password salah!');
+          document.getElementById('login-password').value = '';
+        }
+      }, 1000);
+    }
+
+    // ============ HANDLE FORGOT PASSWORD ============
+    function handleForgot(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('forgot-email').value.trim();
+      
+      clearFieldError('forgot-email', 'forgot-email-error');
+      
+      if (!email) {
+        showFieldError('forgot-email', 'forgot-email-error', 'Email wajib diisi');
+        return;
+      }
+      
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFieldError('forgot-email', 'forgot-email-error', 'Format email tidak valid');
+        return;
+      }
+      
+      setLoading('forgot-btn', true);
+      
+      setTimeout(() => {
+        const users = getUsers();
+        const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+        
+        setLoading('forgot-btn', false);
+        
+        if (user) {
+          showAlert('forgot-alert', 'success', `Link reset password telah dikirim ke ${email}. Password Anda saat ini: "${user.password}"`);
+        } else {
+          showAlert('forgot-alert', 'error', 'Email tidak ditemukan dalam sistem.');
+        }
+        
+        document.getElementById('forgot-form').reset();
+      }, 1000);
+    }
+
+    // ============ UPDATE DASHBOARD ============
+    function updateDashboard(user) {
+      document.getElementById('sidebar-username').textContent = user.username;
+      document.getElementById('sidebar-email').textContent = user.email;
+      initSampleData();
+    }
+
+    // ============ RENDER ISSUES ============
+    function renderIssues() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const issues = getIssues().filter(i => i.userId === user.id);
+      const list = document.getElementById('issue-list');
+
+      // Update stats
+      const pending = issues.filter(i => i.status === 'pending').length;
+      const progress = issues.filter(i => i.status === 'progress').length;
+      const done = issues.filter(i => i.status === 'done').length;
+      document.getElementById('stat-pending').textContent = pending;
+      document.getElementById('stat-progress').textContent = progress;
+      document.getElementById('stat-done').textContent = done;
+      document.getElementById('stat-total').textContent = issues.length;
+
+      if (issues.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h3>Belum ada laporan</h3>
+            <p>Laporkan masalah kendaraan Anda menggunakan form di atas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const icons = {
+        'Mesin': '⚙️',
+        'Rem': '🛑',
+        'Ban': '🛞',
+        'Kelistrikan': '⚡',
+        'Body': '🚙',
+        'Lainnya': '🔧'
+      };
+
+      const statusMap = {
+        'pending': { class: 'status-pending', text: 'Menunggu' },
+        'progress': { class: 'status-progress', text: 'Ditangani' },
+        'done': { class: 'status-done', text: 'Selesai' }
+      };
+
+      list.innerHTML = issues.sort((a, b) => new Date(b.date) - new Date(a.date)).map(issue => {
+        const status = statusMap[issue.status];
+        const date = new Date(issue.date).toLocaleDateString('id-ID', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+        return `
+          <li class="vehicle-issue-item">
+            <div class="issue-icon" style="background: #fef3c7;">${icons[issue.type] || '🔧'}</div>
+            <div class="issue-content">
+              <h4>${issue.vehicle} - ${issue.type}</h4>
+              <p>${issue.desc}</p>
+              <div class="issue-meta">
+                <span>📅 ${date}</span>
+                <span class="status-badge ${status.class}">${status.text}</span>
+              </div>
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // ============ RENDER BOOKINGS ============
+    function renderBookings() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const bookings = getBookings().filter(b => b.userId === user.id);
+      const list = document.getElementById('booking-list');
+
+      if (bookings.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <h3>Belum ada booking</h3>
+            <p>Booking akan muncul setelah Anda melaporkan masalah kendaraan.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = bookings.map(booking => {
+        const date = new Date(booking.date).toLocaleDateString('id-ID', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        return `
+          <li class="booking-item">
+            <div class="booking-code">${booking.code}</div>
+            <div class="booking-info">
+              <h4>${booking.vehicle}</h4>
+              <p>🔧 ${booking.service}</p>
+              <p>📅 ${date}</p>
+            </div>
+            <button class="btn-copy" onclick="copyCode('${booking.code}', this)">Salin</button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // ============ COPY CODE ============
+    function copyCode(code, btn) {
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Tersalin!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Salin';
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = code;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        btn.textContent = 'Tersalin!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Salin';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // ============ HANDLE REPORT ============
+    function handleReport(e) {
+      e.preventDefault();
+      
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const vehicle = document.getElementById('report-vehicle').value;
+      const type = document.getElementById('report-type').value;
+      const desc = document.getElementById('report-desc').value.trim();
+
+      if (!vehicle || !type || !desc) return;
+
+      const issues = getIssues();
+      const newIssue = {
+        id: Date.now(),
+        userId: user.id,
+        vehicle,
+        type,
+        desc,
+        status: 'pending',
+        date: new Date().toISOString()
+      };
+      issues.push(newIssue);
+      saveIssues(issues);
+
+      // Auto create booking
+      const bookings = getBookings();
+      const newBooking = {
+        id: Date.now(),
+        userId: user.id,
+        code: 'HLP-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+        vehicle: vehicle,
+        service: 'Servis ' + type,
+        date: new Date(Date.now() + 86400000).toISOString(),
+        status: 'active'
+      };
+      bookings.push(newBooking);
+      saveBookings(bookings);
+
+      // Reset form
+      document.getElementById('report-vehicle').value = '';
+      document.getElementById('report-type').value = '';
+      document.getElementById('report-desc').value = '';
+
+      alert('✅ Laporan berhasil dikirim! Kode booking: ' + newBooking.code);
+      
+      renderIssues();
+      renderBookings();
+    }
+
+    // ============ HANDLE LOGOUT ============
+    function handleLogout() {
+      if (confirm('Yakin ingin keluar?')) {
+        clearCurrentUser();
+        showPage('page-login');
+        document.getElementById('login-form').reset();
+        showAlert('login-alert', 'info', 'Anda telah berhasil logout.');
+      }
+    }
+
+    // ============ TOGGLE SIDEBAR (Mobile) ============
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    // ============ CHECK SESSION ON LOAD ============
+    window.addEventListener('DOMContentLoaded', () => {
+      const currentUser = getCurrentUser();
+      if (currentUser) {
+        updateDashboard(currentUser);
+        showPage('page-dashboard');
+        renderIssues();
+        renderBookings();
+      } else {
+        showPage('page-login');
+      }
+    });
+  </script>
+</body>
+</html>
